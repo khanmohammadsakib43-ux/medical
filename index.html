@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Govandi Medical & General Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b3c;
+    --green-light: #2a9058;
+    --green-pale: #e8f5ee;
+    --cream: #faf7f2;
+    --warm: #f0ebe0;
+    --red: #c0392b;
+    --text: #1a1a1a;
+    --muted: #666;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--green);
+    padding: 0 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .logo-text span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .65rem;
+    font-weight: 300;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .8;
+  }
+
+  nav { display: flex; gap: 28px; }
+  nav a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    font-size: .85rem;
+    letter-spacing: .04em;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  nav a:hover { color: white; }
+
+  .header-cta {
+    background: white;
+    color: var(--green);
+    border: none;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .header-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    background: linear-gradient(135deg, var(--green) 0%, #0d4a2a 60%, #072b18 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(42,144,88,.3) 0%, transparent 70%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: .04;
+    background-image: repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: .75rem;
+    color: rgba(255,255,255,.9);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    backdrop-filter: blur(4px);
+  }
+
+  .star-icon { color: #ffd700; font-size: .9rem; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 900;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: #7ed9a8;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,.72);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: white;
+    color: var(--green);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: .9rem;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .02em;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,.5);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: .9rem;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
+    backdrop-filter: blur(4px);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.1); border-color: white; }
+
+  /* hero right */
+  .hero-cards {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 40px;
+  }
+
+  .info-card {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: floatIn .6s ease both;
+  }
+
+  .info-card:nth-child(2) { animation-delay: .1s; margin-left: 30px; }
+  .info-card:nth-child(3) { animation-delay: .2s; }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .card-label { font-size: .7rem; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .08em; }
+  .card-value { font-size: 1rem; font-weight: 600; color: white; margin-top: 2px; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: white;
+    padding: 20px 8vw;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .82rem; color: var(--muted); font-weight: 500;
+  }
+
+  .trust-item .ti { font-size: 1.1rem; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 8vw; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: .7rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    font-size: .95rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--warm); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: transform .2s, box-shadow .2s;
+    border: 1px solid transparent;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(26,107,60,.12);
+    border-color: var(--green-pale);
+  }
+
+  .service-emoji { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .service-card p { font-size: .83rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── ABOUT ── */
+  .about { background: white; }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+
+  .about-visual {
+    background: var(--green);
+    border-radius: 24px;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(42,144,88,.4) 0%, transparent 100%);
+  }
+
+  .stats-row { display: flex; gap: 32px; margin-top: 36px; }
+
+  .stat { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+  }
+  .stat-label { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+
+  /* ── HOURS & CONTACT ── */
+  .info-section { background: var(--green-pale); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+  .info-block { }
+  .info-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(26,107,60,.1); }
+  .hours-table td { padding: 10px 0; font-size: .88rem; }
+  .hours-table td:last-child { text-align: right; color: var(--green); font-weight: 600; }
+  .hours-table tr.today td { font-weight: 700; }
+
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .contact-list li { display: flex; align-items: flex-start; gap: 12px; }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    color: white;
+  }
+  .contact-detail { font-size: .88rem; line-height: 1.5; }
+  .contact-detail strong { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
+  .contact-detail a { color: var(--green); text-decoration: none; font-weight: 600; }
+  .contact-detail a:hover { text-decoration: underline; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: white; }
+  .reviews-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+  .rating-big { display: flex; align-items: center; gap: 12px; }
+  .rating-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: var(--green); line-height: 1; }
+  .stars { font-size: 1.4rem; color: #f5a623; letter-spacing: 2px; }
+  .rating-count { font-size: .82rem; color: var(--muted); }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  .review-card {
+    background: var(--green-pale);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(26,107,60,.1);
+  }
+
+  .review-stars { font-size: .9rem; color: #f5a623; margin-bottom: 10px; }
+  .review-text { font-size: .88rem; line-height: 1.65; color: #333; margin-bottom: 16px; font-style: italic; }
+  .review-author { font-size: .78rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ── MAP CTA ── */
+  .map-cta {
+    background: var(--green);
+    padding: 64px 8vw;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+  }
+
+  .map-cta h2 { color: white; margin-bottom: 8px; }
+  .map-cta p { color: rgba(255,255,255,.7); font-size: .9rem; }
+  .map-btn {
+    background: white;
+    color: var(--green);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: .9rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .map-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d1a11;
+    color: rgba(255,255,255,.55);
+    text-align: center;
+    padding: 28px 8vw;
+    font-size: .8rem;
+  }
+
+  footer strong { color: rgba(255,255,255,.85); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 60px 6vw; }
+    .hero-cards { display: none; }
+    .about-inner { grid-template-columns: 1fr; gap: 36px; }
+    .info-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .map-cta { flex-direction: column; text-align: center; }
+    .stats-row { gap: 20px; }
+    section { padding: 60px 6vw; }
+    .trust-bar { gap: 20px; justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-icon">⚕️</div>
+    <div class="logo-text">
+      Govandi Medical
+      <span>& General Store</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#hours">Hours</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="tel:+919324407007" class="header-cta">📞 Call Us</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="star-icon">★</span> 4.8 Rating · Trusted by the Community
+    </div>
+    <h1>Your Health,<br>Our <em>Priority</em></h1>
+    <p class="hero-desc">
+      Mumbai's trusted neighbourhood pharmacy and general store in Govandi West. Quality medicines, healthcare products, and everyday essentials — all under one roof.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:+919324407007" class="btn-primary">📞 Call Now</a>
+      <a href="https://wa.me/919324407007" class="btn-outline" target="_blank">💬 WhatsApp Us</a>
+    </div>
+  </div>
+
+  <div class="hero-cards">
+    <div class="info-card">
+      <div class="card-icon">⭐</div>
+      <div>
+        <div class="card-label">Google Rating</div>
+        <div class="card-value">4.8 / 5 · 35 Reviews</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">🕗</div>
+      <div>
+        <div class="card-label">Opening Hours</div>
+        <div class="card-value">8:30 AM – 10:00 PM</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">📍</div>
+      <div>
+        <div class="card-label">Location</div>
+        <div class="card-value">Govandi West, Mumbai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="ti">✅</span> Licensed Pharmacy</div>
+  <div class="trust-item"><span class="ti">🏆</span> 4.8 ★ on Google</div>
+  <div class="trust-item"><span class="ti">💊</span> Genuine Medicines</div>
+  <div class="trust-item"><span class="ti">⚡</span> Fast Service</div>
+  <div class="trust-item"><span class="ti">🏡</span> Community Trusted</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2>Everything You Need</h2>
+  <p class="section-sub">From prescription medicines to everyday essentials, we've got Govandi covered.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-emoji">💊</span>
+      <h3>Prescription Medicines</h3>
+      <p>All major branded and generic medicines available. Dispensed by qualified pharmacists.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🩺</span>
+      <h3>Medical Supplies</h3>
+      <p>Surgical items, bandages, syringes, glucometers, BP monitors and more.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🧴</span>
+      <h3>Health & Wellness</h3>
+      <p>Vitamins, supplements, skincare, personal care, and baby products.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🛒</span>
+      <h3>General Store</h3>
+      <p>Daily household essentials, toiletries, food items and much more.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🤰</span>
+      <h3>Mother & Baby Care</h3>
+      <p>Pregnancy kits, infant formulas, diapers, and baby health products.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">📋</span>
+      <h3>Expert Advice</h3>
+      <p>Friendly, knowledgeable staff to guide you on OTC medicines and health queries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">⚕️</div>
+    <div>
+      <div class="section-tag">About Us</div>
+      <h2>Serving Govandi with Care</h2>
+      <p style="font-size:.95rem;color:var(--muted);line-height:1.75;margin-bottom:16px;">
+        Govandi Medical and General Store has been a cornerstone of healthcare in Govandi West, Mumbai. We are committed to providing genuine medicines, quality health products, and friendly service to every customer who walks through our door.
+      </p>
+      <p style="font-size:.95rem;color:var(--muted);line-height:1.75;">
+        Located on the main road at K Road Number 8, we are conveniently accessible for the entire community. Our trained staff ensures you get the right product with the right guidance — every time.
+      </p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">35+</div>
+          <div class="stat-label">Happy Reviews</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Genuine Products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section class="info-section" id="hours">
+  <div class="info-grid">
+    <div class="info-block" id="contact">
+      <h3>📞 Contact Us</h3>
+      <ul class="contact-list">
+        <li>
+          <div class="contact-icon">📱</div>
+          <div class="contact-detail">
+            <strong>Phone / WhatsApp</strong>
+            <a href="tel:+919324407007">+91 93244 07007</a>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">💬</div>
+          <div class="contact-detail">
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/919324407007" target="_blank">Message us on WhatsApp →</a>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <strong>Address</strong>
+            12, K, Road Number 8 Main Road, Govandi West Junction, Mumbai, Maharashtra 400043
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">🗺️</div>
+          <div class="contact-detail">
+            <strong>Directions</strong>
+            <a href="https://maps.google.com/?q=Govandi+Medical+and+General+Store+Mumbai" target="_blank">Open in Google Maps →</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="info-block">
+      <h3>🕗 Store Hours</h3>
+      <table class="hours-table">
+        <tr class="today"><td>Monday</td><td>8:30 AM – 10:00 PM</td></tr>
+        <tr><td>Tuesday</td><td>8:30 AM – 10:00 PM</td></tr>
+        <tr><td>Wednesday</td><td>8:30 AM – 10:00 PM</td></tr>
+        <tr><td>Thursday</td><td>8:30 AM – 10:00 PM</td></tr>
+        <tr><td>Friday</td><td>8:30 AM – 10:00 PM</td></tr>
+        <tr><td>Saturday</td><td>8:30 AM – 10:00 PM</td></tr>
+        <tr><td>Sunday</td><td>9:00 AM – 9:00 PM</td></tr>
+      </table>
+      <p style="margin-top:16px;font-size:.8rem;color:var(--muted);">
+        * Hours may vary on public holidays. Call to confirm.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div>
+      <div class="section-tag">Customer Reviews</div>
+      <h2>What People Say</h2>
+    </div>
+    <div class="rating-big">
+      <div class="rating-num">4.8</div>
+      <div>
+        <div class="stars">★★★★★</div>
+        <div class="rating-count">Based on 35 Google reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Very helpful staff. They always have the medicines I need and give proper guidance. Highly recommended for everyone in Govandi."</p>
+      <div class="review-author">— Local Resident</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Best medical store in the area. Genuine products, reasonable prices and very friendly behaviour. My go-to pharmacy!"</p>
+      <div class="review-author">— Regular Customer</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Quick service and always stocked. The owner is very knowledgeable and guides you well. Great general store too for daily needs."</p>
+      <div class="review-author">— Govandi West Resident</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP CTA -->
+<div class="map-cta">
+  <div>
+    <h2 style="font-size:1.8rem;">Find Us in Govandi West</h2>
+    <p>12, K, Road Number 8 Main Road · Mumbai 400043</p>
+  </div>
+  <a href="https://maps.google.com/?q=Govandi+Medical+and+General+Store+Mumbai" target="_blank" class="map-btn">📍 Get Directions</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Govandi Medical and General Store</strong> · Mumbai, Maharashtra 400043</p>
+  <p style="margin-top:6px;">📞 <a href="tel:+919324407007" style="color:rgba(255,255,255,.7);text-decoration:none;">+91 93244 07007</a> &nbsp;·&nbsp; Open 7 Days a Week</p>
+</footer>
+
+</body>
+</html>
